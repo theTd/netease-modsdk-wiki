@@ -1,0 +1,15 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "vb:vector_bounce_pad",
+      "category": "construction"
+    },
+    "components": {
+      "netease:block_entity": {
+        "tick": false,
+        "movable": false
+      }
+    }
+  }
+}

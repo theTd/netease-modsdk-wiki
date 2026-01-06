@@ -1,0 +1,98 @@
+{
+    "namespace": "vb_config_ui",
+    "main": {
+        "type": "panel",
+        "size": [
+            "100%",
+            "100%"
+        ],
+        "controls": [
+            {
+                "background": {
+                    "type": "panel",
+                    "size": [
+                        300,
+                        250
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "controls": [
+                        {
+                            "title": {
+                                "type": "label",
+                                "text": "Vector Bounce Pad Config",
+                                "size": [
+                                    "100%",
+                                    30
+                                ],
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle"
+                            }
+                        },
+                        {
+                            "horizontal_slider": {
+                                "type": "slider",
+                                "size": [
+                                    "80%",
+                                    20
+                                ],
+                                "offset": [
+                                    0,
+                                    50
+                                ],
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle"
+                            }
+                        },
+                        {
+                            "vertical_slider": {
+                                "type": "slider",
+                                "size": [
+                                    "80%",
+                                    20
+                                ],
+                                "offset": [
+                                    0,
+                                    100
+                                ],
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle"
+                            }
+                        },
+                        {
+                            "direction_slider": {
+                                "type": "slider",
+                                "size": [
+                                    "80%",
+                                    20
+                                ],
+                                "offset": [
+                                    0,
+                                    150
+                                ],
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle"
+                            }
+                        },
+                        {
+                            "calibrate_button": {
+                                "type": "button",
+                                "text": "Calibrate Direction",
+                                "size": [
+                                    "80%",
+                                    30
+                                ],
+                                "offset": [
+                                    0,
+                                    200
+                                ],
+                                "anchor_from": "top_middle",
+                                "anchor_to": "top_middle"
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

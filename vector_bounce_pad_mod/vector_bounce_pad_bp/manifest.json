@@ -1,0 +1,17 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "Vector Bounce Pad",
+        "description": "A bounce pad with configurable direction and force.",
+        "uuid": "b2ab1ffa-2e2c-4fbb-bf02-04ed3a26ad7b",
+        "version": [1, 0, 0],
+        "min_engine_version": [1, 16, 0]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "0d397216-e39a-417a-a829-1dd77db71687",
+            "version": [1, 0, 0]
+        }
+    ]
+}

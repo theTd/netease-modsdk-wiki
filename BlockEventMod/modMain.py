@@ -17,7 +17,7 @@ class BlockEventMod(object):
 
     @serverApi.Listen("OnInitClient")
     def OnInitClient(self):
-        serverApi.RegisterSystem("BlockEventMod", "TrajectoryClientSystem", "BlockEventMod.scripts.client.trajectory_client_system.TrajectoryClientSystem")
+        pass
 
     @serverApi.Listen("OnDestroyClient")
     def OnDestroyClient(self):

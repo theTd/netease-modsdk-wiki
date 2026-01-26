@@ -12,6 +12,19 @@ class BlockEventSystem(ServerSystem):
     def ListenForEvents(self):
         self.ListenForEvent(serverApi.GetEngineNamespace(), serverApi.GetEngineSystemName(), "ServerPlayerTryDestroyBlockEvent", self, self.OnPlayerDestroyBlock)
         self.ListenForEvent(serverApi.GetEngineNamespace(), serverApi.GetEngineSystemName(), "ItemUseOnBlockServerEvent", self, self.OnPlayerRightClickBlock)
+        self.ListenForEvent(serverApi.GetEngineNamespace(), serverApi.GetEngineSystemName(), "AddServerPlayerEvent", self, self.OnPlayerJoin)
+
+    def OnPlayerJoin(self, args):
+        playerId = args["id"]
+        # Teleport the player to a safe location
+        posComp = serverApi.GetEngineCompFactory().CreatePos(playerId)
+        posComp.SetFootPos((0, 100, 0))
+
+        # Notify players
+        playerComp = serverApi.GetEngineCompFactory().CreatePlayer(playerId)
+        playerName = playerComp.GetName()
+        msgComp = serverApi.GetEngineCompFactory().CreateMsg(serverApi.GetLevelId())
+        msgComp.NotifyToAll("§l§b[Login]§r Player {} has been teleported to (0, 100, 0).".format(playerName))
 
     def OnPlayerDestroyBlock(self, args):
         playerId = args["playerId"]
@@ -34,6 +47,7 @@ class BlockEventSystem(ServerSystem):
     def UnListenForEvents(self):
         self.UnListenForEvent(serverApi.GetEngineNamespace(), serverApi.GetEngineSystemName(), "ServerPlayerTryDestroyBlockEvent", self, self.OnPlayerDestroyBlock)
         self.UnListenForEvent(serverApi.GetEngineNamespace(), serverApi.GetEngineSystemName(), "ItemUseOnBlockServerEvent", self, self.OnPlayerRightClickBlock)
+        self.UnListenForEvent(serverApi.GetEngineNamespace(), serverApi.GetEngineSystemName(), "AddServerPlayerEvent", self, self.OnPlayerJoin)
 
     def Destroy(self):
         self.UnListenForEvents()
